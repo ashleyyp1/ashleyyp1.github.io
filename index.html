@@ -196,8 +196,8 @@ function render(){
  if(p){
   const nx=P[(i+1)%P.length],pv=P[(i+P.length-1)%P.length];
   $('room').innerHTML=`<div class="room pad">${p.bg?`<img class="room-bg" src="${p.bg}" alt="">`:''}<div class="hang">${piece(p,i,1).replace('class="piece"','class="piece" id="big"')}</div><div><a class="back" href="#">← back to the wall</a><h2>${p.t}</h2><p class="sub">${p.sub}</p>${p.body}<div class="next"><a class="back" href="#${pv.id}">← ${pv.t}</a><a class="back" href="#${nx.id}">${nx.t} →</a></div></div></div>`;
-  document.title=p.t+' · Wind chime home';
- }else document.title='Wind chime home';
+  document.title=p.t+' · Ashley’s Personal Website';
+ }else document.title='Ashley’s Personal Website';
 }
 
 
