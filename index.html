@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashley's Personal Website</title>
+<meta name="claude:search" content="Ashley's personal website: a salon wall of small cut-out frames engraved in cobalt ink on cream paper, floating over a large, faint engraved star. An engraved star in the corner leads home; each frame opens a page about her, her projects, art, chess, experience and how to say hello.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Ashley, CS + Math at Stanford. Robotics research, projects, art and chess.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Fraunces:ital,opsz,wght@1,9..144,600..800&family=Zen+Kaku+Gothic+New:wght@400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f2eadb;--ink:#2443a8;--soft:#6a7299}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.65 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.13;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .15 0 0 0 0 .2 0 0 0 0 .45 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,.serif{font-family:Newsreader,Georgia,serif;font-weight:500;letter-spacing:-.01em}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:6px}
+.pad{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+header{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:14px;padding-bottom:0;background:none;border:0}
+header a{text-decoration:none}
+header .home-fig{display:block;width:40px;height:40px;line-height:0;color:var(--ink)}
+header .home-fig svg{display:block;width:100%;height:100%;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+header .home-fig:hover svg,header .home-fig:focus-visible svg{transform:rotate(18deg) scale(1.08)}
+header .home-fig:focus-visible{outline-offset:4px}
+@media(prefers-reduced-motion:reduce){header .home-fig svg{transition:none}}
+header span{color:var(--ink);font:400 11px/1 "Space Mono",ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase}
+/* the wall */
+.wall{position:relative;width:min(1000px,100%);aspect-ratio:1000/830;margin:clamp(24px,5vw,56px) auto clamp(32px,5vw,64px)}
+.piece{position:absolute;left:var(--x);top:var(--y);width:var(--w);text-decoration:none;display:block;
+ transform-origin:50% 50%;animation:sway var(--t,6s) ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
+.piece img{display:block;width:100%;height:auto;transition:transform .5s cubic-bezier(.2,.9,.2,1)}
+.piece .lbl{position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap;font:italic 17px Newsreader,serif;color:var(--soft);transition:color .3s}
+.piece:hover,.piece:focus-visible{animation-play-state:paused}
+.piece:hover img,.piece:focus-visible img{transform:scale(1.06)}
+.piece:hover .lbl,.piece:focus-visible .lbl{color:var(--ink)}
+@keyframes sway{from{transform:translateY(-3px) rotate(-.6deg)}to{transform:translateY(3px) rotate(.6deg)}}
+.plaque{position:absolute;left:9%;top:62%;width:28%}
+.plaque h1{font-size:clamp(32px,4.4vw,50px);line-height:1;margin:0;font-weight:700;letter-spacing:-.025em}
+.plaque h1 .name{font-family:Fraunces,Newsreader,serif;font-style:italic;font-weight:760;font-size:1.16em;letter-spacing:-.02em;font-optical-sizing:auto}
+.plaque p{margin:10px 0 0;color:var(--ink);font-size:16px;font-weight:400;line-height:1.6}
+@media(max-width:680px){
+ .wall{aspect-ratio:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 24px;padding:40px 16px 0}
+ .piece{position:relative;left:auto;top:auto;width:auto;justify-self:center;max-width:64%}
+ .plaque{position:static;width:auto;grid-column:1/-1;grid-row:1}
+}
+
+/* rooms */
+.room{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,96px);align-items:start;padding-top:clamp(28px,5vw,64px);padding-bottom:clamp(40px,6vw,80px);max-width:1180px;margin:0 auto}
+.hang{position:relative;padding-top:24px;display:flex;justify-content:center}
+.hang .piece{position:relative;left:auto;top:auto;width:min(100%,var(--bw,380px));--s:70px}
+.back{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--ink);text-decoration:none}
+.back:hover{background:var(--ink);color:var(--bg)}
+.room h2{font-size:clamp(46px,7vw,88px);line-height:.98;margin:24px 0 6px}
+.room .sub{font:italic 21px Newsreader,serif;color:var(--soft);margin:0 0 22px}
+.room p{font-size:17px;max-width:60ch;margin:0 0 14px}
+.lines{list-style:none;padding:0;margin:22px 0 0}
+.lines li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:2px 20px;padding:14px 0;border-top:1px solid var(--ink)}
+.lines li:last-child{border-bottom:1px solid var(--ink)}
+.lines b{font-family:Newsreader,serif;font-weight:500;font-size:19px}.lines span{color:var(--soft)}
+.next{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:36px}
+@media(max-width:760px){.room{grid-template-columns:minmax(0,1fr)}.hang .piece{width:min(70%,var(--bw,380px))}.lines li{grid-template-columns:minmax(0,1fr)}}
+footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 28px;padding-top:22px;padding-bottom:30px;color:var(--soft);font-size:14px}
+footer .mono{font:400 11px/1.4 "Space Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+footer .say{display:flex;align-items:center;flex-wrap:wrap;gap:4px 22px}
+footer .say>span{color:var(--ink)}
+footer ul{display:flex;flex-wrap:wrap;gap:0 18px;list-style:none;margin:0;padding:0}
+footer ul a{display:inline-flex;align-items:center;min-height:44px;font:italic 19px Newsreader,Georgia,serif;color:var(--ink);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;text-decoration-thickness:1px;transition:text-decoration-color .25s}
+footer ul a:hover,footer ul a:focus-visible{text-decoration-color:currentColor}
+footer ul a i{font-style:normal;font-size:.75em;margin-left:3px;opacity:.7}
+@media(max-width:600px){footer{flex-direction:column;align-items:flex-start}footer ul{gap:0 22px}}
+
+
+/* halftone background + technical marks */
+#home{position:relative}
+body{position:relative}
+#sky{position:absolute;left:0;top:0;width:100%;height:0;display:block;pointer-events:none;z-index:0}
+main,footer{position:relative;z-index:1}
+.wall{z-index:1}
+.plaque,.piece .lbl,.hud .t{text-shadow:0 0 2px var(--bg),0 0 4px var(--bg)}
+.hud svg,.hud .brk{filter:drop-shadow(0 0 2px var(--bg)) drop-shadow(0 0 4px var(--bg)) drop-shadow(0 0 7px var(--bg))}
+.piece .lbl{padding:0 6px}
+.hud{position:absolute;inset:0;pointer-events:none;z-index:0;font:400 10.5px/1.35 "Space Mono",ui-monospace,monospace;color:var(--ink);letter-spacing:.02em}
+.hud>*{position:absolute}
+.hud svg{display:block;overflow:visible}
+.hud .t{padding:2px 4px;white-space:nowrap}
+.hud .t b{display:block;font:700 9px/1.7 "Space Mono",ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase}
+.hud .t i{display:block;font:italic 14px/1.35 Newsreader,Georgia,serif;letter-spacing:0}
+.hud .brk{width:34px;height:34px;border:0 solid var(--ink)}
+@media(max-width:900px){.hud .wide{display:none}}
+/* faint full-room backdrop (chess) */
+.room{position:relative}
+.room-bg{position:absolute;left:21%;top:52%;transform:translate(-50%,-50%);width:min(800px,72%);height:auto;opacity:.2;pointer-events:none;z-index:0;user-select:none}
+.room>:not(.room-bg){position:relative;z-index:1}
+/* chess room */
+.art{margin-top:26px}
+.art figure{margin:0 0 18px;break-inside:avoid}
+.art img{display:block;width:100%;height:auto;cursor:zoom-in;border:1px solid rgba(36,67,168,.22);background:#fff;transition:transform .25s}
+.art img:hover{transform:translateY(-2px)}
+.art figcaption{font:italic 14px/1.3 Newsreader,Georgia,serif;color:var(--soft);margin-top:6px}
+.art .cols{columns:2;column-gap:18px}
+#lb{position:fixed;inset:0;z-index:50;background:rgba(242,234,219,.96);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;cursor:zoom-out;padding:4vh 4vw}
+#lb[hidden]{display:none}
+#lb img{max-width:92vw;max-height:84vh;width:auto;height:auto;box-shadow:0 10px 40px rgba(36,67,168,.18)}
+#lb p{font:italic 16px Newsreader,Georgia,serif;color:var(--ink);margin:0}
+@media (max-width:640px){.art .cols{columns:1}}
+.hob .kick{display:block;font:700 10px/1 "Space Mono",ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;margin:28px 0 12px}
+.hob .hl{list-style:none;margin:0;padding:0;font:400 16px/1.4 Newsreader,Georgia,serif}
+.hob .hl li{position:relative;padding:3px 0 3px 20px}
+.hob .pj{list-style:none;margin:22px 0 0;padding:0;font:400 15px/1.45 Newsreader,Georgia,serif}
+.hob .pj li{position:relative;padding:0 0 20px 20px}
+.hob .pj li::before{content:"✦";position:absolute;left:1px;top:7px;font-size:9px;line-height:1}
+.hob .pj b{font:600 18px/1.25 Newsreader,Georgia,serif}
+.hob .pj i{display:block;color:var(--soft);font-size:15px;margin:1px 0 4px}
+.hob .pj .tg{display:block;margin-top:6px;font:400 9.5px/1.5 "Space Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.hob .pj a{color:inherit;text-underline-offset:3px}
+.hob .hl li::before{content:"✦";position:absolute;left:1px;top:8px;font-size:9px;line-height:1}
+@keyframes hop{0%{transform:translateY(0)}35%{transform:translateY(-22%) rotate(-4deg)}70%{transform:translateY(0) scaleY(.94)}100%{transform:translateY(0)}}
+::view-transition-group(piece){animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.9,.2,1)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.piece{animation:none}.piece img{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<header class="pad"><a class="home-fig" href="#" aria-label="Home" title="Back to the wall"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="hs"><path d="M50.0 7.0 L61.2 37.6 L93.7 38.8 L68.1 58.9 L77.0 90.2 L50.0 72.0 L23.0 90.2 L31.9 58.9 L6.3 38.8 L38.8 37.6Z"/></clipPath></defs><path d="M49.0 9.92 L50.0 9.77 L51.0 9.90 L51.0 10.95 L50.0 11.12 L49.0 10.98Z M47.0 15.50 L48.0 15.33 L49.0 15.19 L50.0 15.04 L51.0 15.10 L52.0 15.17 L53.0 15.25 L53.0 16.33 L52.0 16.53 L51.0 16.69 L50.0 16.84 L49.0 16.78 L48.0 16.69 L47.0 16.57Z M45.0 21.05 L46.0 20.88 L47.0 20.72 L48.0 20.57 L49.0 20.41 L50.0 20.26 L51.0 20.29 L52.0 20.33 L53.0 20.37 L54.0 20.42 L55.0 20.50 L55.0 21.59 L54.0 21.79 L53.0 21.97 L52.0 22.13 L51.0 22.30 L50.0 22.45 L49.0 22.42 L48.0 22.37 L47.0 22.32 L46.0 22.24 L45.0 22.14Z M43.0 26.59 L44.0 26.40 L45.0 26.24 L46.0 26.07 L47.0 25.92 L48.0 25.76 L49.0 25.61 L50.0 25.46 L51.0 25.48 L52.0 25.51 L53.0 25.55 L54.0 25.59 L55.0 25.65 L56.0 25.73 L57.0 25.84 L57.0 26.94 L56.0 27.11 L55.0 27.26 L54.0 27.41 L53.0 27.56 L52.0 27.71 L51.0 27.86 L50.0 28.01 L49.0 27.98 L48.0 27.96 L47.0 27.93 L46.0 27.89 L45.0 27.84 L44.0 27.78 L43.0 27.69Z M41.0 32.10 L42.0 31.91 L43.0 31.74 L44.0 31.57 L45.0 31.41 L46.0 31.26 L47.0 31.10 L48.0 30.96 L49.0 30.81 L50.0 30.68 L51.0 30.71 L52.0 30.76 L53.0 30.81 L54.0 30.87 L55.0 30.95 L56.0 31.04 L57.0 31.14 L58.0 31.27 L59.0 31.42 L59.0 32.54 L58.0 32.66 L57.0 32.76 L56.0 32.86 L55.0 32.97 L54.0 33.08 L53.0 33.19 L52.0 33.31 L51.0 33.44 L50.0 33.57 L49.0 33.54 L48.0 33.51 L47.0 33.49 L46.0 33.46 L45.0 33.43 L44.0 33.40 L43.0 33.36 L42.0 33.30 L41.0 33.22Z M29.0 37.92 L30.0 37.93 L31.0 37.92 L32.0 37.91 L33.0 37.88 L34.0 37.85 L35.0 37.81 L36.0 37.77 L37.0 37.72 L38.0 37.66 L39.0 37.59 L40.0 37.41 L41.0 37.24 L42.0 37.07 L43.0 36.91 L44.0 36.75 L45.0 36.61 L46.0 36.46 L47.0 36.33 L48.0 36.20 L49.0 36.09 L50.0 35.98 L51.0 36.04 L52.0 36.11 L53.0 36.18 L54.0 36.28 L55.0 36.38 L56.0 36.49 L57.0 36.62 L58.0 36.75 L59.0 36.90 L60.0 37.07 L61.0 37.25 L62.0 37.31 L63.0 37.38 L64.0 37.45 L65.0 37.52 L66.0 37.59 L67.0 37.66 L68.0 37.72 L69.0 37.78 L70.0 37.83 L71.0 37.87 L71.0 38.90 L70.0 38.87 L69.0 38.83 L68.0 38.79 L67.0 38.74 L66.0 38.69 L65.0 38.63 L64.0 38.58 L63.0 38.52 L62.0 38.46 L61.0 38.41 L60.0 38.47 L59.0 38.53 L58.0 38.59 L57.0 38.64 L56.0 38.70 L55.0 38.77 L54.0 38.84 L53.0 38.92 L52.0 39.00 L51.0 39.09 L50.0 39.19 L49.0 39.14 L48.0 39.10 L47.0 39.06 L46.0 39.03 L45.0 39.00 L44.0 38.97 L43.0 38.94 L42.0 38.90 L41.0 38.86 L40.0 38.81 L39.0 38.76 L38.0 38.81 L37.0 38.85 L36.0 38.89 L35.0 38.93 L34.0 38.95 L33.0 38.97 L32.0 38.98 L31.0 38.98 L30.0 38.97 L29.0 38.95Z M13.0 42.82 L14.0 42.79 L15.0 42.77 L16.0 42.77 L17.0 42.76 L18.0 42.76 L19.0 42.76 L20.0 42.75 L21.0 42.75 L22.0 42.79 L23.0 42.82 L24.0 42.85 L25.0 42.87 L26.0 42.89 L27.0 42.89 L28.0 42.88 L29.0 42.87 L30.0 42.85 L31.0 42.81 L32.0 42.77 L33.0 42.73 L34.0 42.67 L35.0 42.61 L36.0 42.55 L37.0 42.49 L38.0 42.42 L39.0 42.35 L40.0 42.28 L41.0 42.22 L42.0 42.16 L43.0 42.10 L44.0 41.98 L45.0 41.86 L46.0 41.75 L47.0 41.64 L48.0 41.55 L49.0 41.46 L50.0 41.39 L51.0 41.48 L52.0 41.58 L53.0 41.68 L54.0 41.80 L55.0 41.93 L56.0 42.06 L57.0 42.19 L58.0 42.25 L59.0 42.32 L60.0 42.38 L61.0 42.45 L62.0 42.52 L63.0 42.58 L64.0 42.64 L65.0 42.70 L66.0 42.75 L67.0 42.79 L68.0 42.83 L69.0 42.85 L70.0 42.87 L71.0 42.88 L72.0 42.88 L73.0 42.88 L74.0 42.86 L75.0 42.83 L76.0 42.80 L77.0 42.76 L78.0 42.71 L79.0 42.66 L80.0 42.66 L81.0 42.66 L82.0 42.66 L83.0 42.66 L84.0 42.67 L85.0 42.68 L86.0 42.70 L87.0 42.74 L87.0 43.89 L86.0 44.04 L85.0 44.17 L84.0 44.30 L83.0 44.44 L82.0 44.57 L81.0 44.69 L80.0 44.82 L79.0 44.94 L78.0 45.00 L77.0 45.05 L76.0 45.10 L75.0 45.14 L74.0 45.17 L73.0 45.20 L72.0 45.21 L71.0 45.22 L70.0 45.21 L69.0 45.20 L68.0 45.18 L67.0 45.15 L66.0 45.11 L65.0 45.07 L64.0 45.02 L63.0 44.97 L62.0 44.91 L61.0 44.85 L60.0 44.79 L59.0 44.73 L58.0 44.67 L57.0 44.61 L56.0 44.63 L55.0 44.66 L54.0 44.70 L53.0 44.75 L52.0 44.79 L51.0 44.85 L50.0 44.92 L49.0 44.84 L48.0 44.77 L47.0 44.70 L46.0 44.65 L45.0 44.60 L44.0 44.55 L43.0 44.53 L42.0 44.58 L41.0 44.63 L40.0 44.69 L39.0 44.75 L38.0 44.81 L37.0 44.87 L36.0 44.93 L35.0 44.99 L34.0 45.04 L33.0 45.09 L32.0 45.13 L31.0 45.16 L30.0 45.19 L29.0 45.20 L28.0 45.21 L27.0 45.21 L26.0 45.20 L25.0 45.18 L24.0 45.15 L23.0 45.12 L22.0 45.07 L21.0 45.02 L20.0 44.91 L19.0 44.79 L18.0 44.66 L17.0 44.54 L16.0 44.40 L15.0 44.27 L14.0 44.13 L13.0 43.98Z M20.0 49.03 L21.0 48.96 L22.0 48.90 L23.0 48.84 L24.0 48.77 L25.0 48.70 L26.0 48.62 L27.0 48.53 L28.0 48.44 L29.0 48.34 L30.0 48.24 L31.0 48.13 L32.0 48.01 L33.0 47.90 L34.0 47.78 L35.0 47.67 L36.0 47.55 L37.0 47.44 L38.0 47.33 L39.0 47.25 L40.0 47.20 L41.0 47.16 L42.0 47.12 L43.0 47.09 L44.0 47.06 L45.0 47.05 L46.0 47.05 L47.0 47.05 L48.0 47.01 L49.0 46.96 L50.0 46.92 L51.0 47.03 L52.0 47.16 L53.0 47.27 L54.0 47.33 L55.0 47.39 L56.0 47.46 L57.0 47.53 L58.0 47.59 L59.0 47.66 L60.0 47.72 L61.0 47.78 L62.0 47.84 L63.0 47.94 L64.0 48.02 L65.0 48.10 L66.0 48.18 L67.0 48.24 L68.0 48.30 L69.0 48.34 L70.0 48.38 L71.0 48.41 L72.0 48.44 L73.0 48.46 L74.0 48.47 L75.0 48.48 L76.0 48.49 L77.0 48.50 L78.0 48.51 L79.0 48.52 L80.0 48.55 L80.0 49.68 L79.0 49.83 L78.0 49.98 L77.0 50.11 L76.0 50.24 L75.0 50.37 L74.0 50.48 L73.0 50.59 L72.0 50.69 L71.0 50.78 L70.0 50.87 L69.0 50.94 L68.0 51.00 L67.0 51.06 L66.0 51.10 L65.0 51.13 L64.0 51.16 L63.0 51.17 L62.0 51.18 L61.0 51.15 L60.0 51.09 L59.0 51.04 L58.0 50.98 L57.0 50.92 L56.0 50.86 L55.0 50.80 L54.0 50.74 L53.0 50.68 L52.0 50.69 L51.0 50.72 L50.0 50.75 L49.0 50.64 L48.0 50.54 L47.0 50.47 L46.0 50.46 L45.0 50.45 L44.0 50.46 L43.0 50.48 L42.0 50.50 L41.0 50.54 L40.0 50.58 L39.0 50.62 L38.0 50.66 L37.0 50.67 L36.0 50.68 L35.0 50.69 L34.0 50.70 L33.0 50.71 L32.0 50.72 L31.0 50.72 L30.0 50.72 L29.0 50.71 L28.0 50.69 L27.0 50.67 L26.0 50.63 L25.0 50.58 L24.0 50.53 L23.0 50.46 L22.0 50.37 L21.0 50.27 L20.0 50.15Z M27.0 54.50 L28.0 54.35 L29.0 54.21 L30.0 54.07 L31.0 53.94 L32.0 53.81 L33.0 53.68 L34.0 53.56 L35.0 53.45 L36.0 53.33 L37.0 53.23 L38.0 53.14 L39.0 53.05 L40.0 52.97 L41.0 52.90 L42.0 52.84 L43.0 52.80 L44.0 52.76 L45.0 52.71 L46.0 52.67 L47.0 52.63 L48.0 52.60 L49.0 52.61 L50.0 52.71 L51.0 52.72 L52.0 52.82 L53.0 52.96 L54.0 53.11 L55.0 53.25 L56.0 53.37 L57.0 53.48 L58.0 53.59 L59.0 53.68 L60.0 53.78 L61.0 53.86 L62.0 53.94 L63.0 54.01 L64.0 54.07 L65.0 54.13 L66.0 54.18 L67.0 54.22 L68.0 54.25 L69.0 54.28 L70.0 54.30 L71.0 54.33 L72.0 54.35 L73.0 54.39 L73.0 55.48 L72.0 55.63 L71.0 55.77 L70.0 55.89 L69.0 56.01 L68.0 56.11 L67.0 56.21 L66.0 56.29 L65.0 56.36 L64.0 56.43 L63.0 56.48 L62.0 56.52 L61.0 56.55 L60.0 56.57 L59.0 56.59 L58.0 56.60 L57.0 56.60 L56.0 56.59 L55.0 56.60 L54.0 56.61 L53.0 56.62 L52.0 56.64 L51.0 56.61 L50.0 56.51 L49.0 56.50 L48.0 56.41 L47.0 56.29 L46.0 56.17 L45.0 56.06 L44.0 55.98 L43.0 55.91 L42.0 55.86 L41.0 55.81 L40.0 55.77 L39.0 55.74 L38.0 55.71 L37.0 55.70 L36.0 55.69 L35.0 55.68 L34.0 55.68 L33.0 55.67 L32.0 55.67 L31.0 55.67 L30.0 55.67 L29.0 55.66 L28.0 55.63 L27.0 55.59Z M32.0 59.53 L33.0 59.36 L34.0 59.20 L35.0 59.06 L36.0 58.94 L37.0 58.82 L38.0 58.73 L39.0 58.64 L40.0 58.56 L41.0 58.50 L42.0 58.44 L43.0 58.40 L44.0 58.36 L45.0 58.38 L46.0 58.47 L47.0 58.58 L48.0 58.69 L49.0 58.80 L50.0 58.91 L51.0 58.92 L52.0 58.94 L53.0 58.95 L54.0 58.96 L55.0 58.96 L56.0 59.04 L57.0 59.15 L58.0 59.26 L59.0 59.36 L60.0 59.45 L61.0 59.54 L62.0 59.61 L63.0 59.69 L64.0 59.75 L65.0 59.82 L66.0 59.88 L67.0 59.94 L68.0 60.02 L68.0 61.21 L67.0 61.40 L66.0 61.56 L65.0 61.71 L64.0 61.84 L63.0 61.96 L62.0 62.07 L61.0 62.16 L60.0 62.25 L59.0 62.32 L58.0 62.38 L57.0 62.44 L56.0 62.48 L55.0 62.47 L54.0 62.38 L53.0 62.28 L52.0 62.17 L51.0 62.06 L50.0 61.95 L49.0 61.94 L48.0 61.92 L47.0 61.90 L46.0 61.89 L45.0 61.88 L44.0 61.80 L43.0 61.68 L42.0 61.57 L41.0 61.46 L40.0 61.36 L39.0 61.26 L38.0 61.18 L37.0 61.10 L36.0 61.02 L35.0 60.95 L34.0 60.88 L33.0 60.81 L32.0 60.73Z M30.0 65.13 L31.0 64.94 L32.0 64.79 L33.0 64.66 L34.0 64.55 L35.0 64.45 L36.0 64.36 L37.0 64.29 L38.0 64.23 L39.0 64.17 L40.0 64.13 L41.0 64.15 L42.0 64.25 L43.0 64.35 L44.0 64.46 L45.0 64.58 L46.0 64.69 L47.0 64.80 L48.0 64.92 L49.0 65.03 L50.0 65.14 L51.0 65.14 L52.0 65.13 L53.0 65.12 L54.0 65.10 L55.0 65.07 L56.0 65.03 L57.0 64.99 L58.0 64.94 L59.0 64.88 L60.0 64.88 L61.0 64.93 L62.0 64.97 L63.0 65.01 L64.0 65.05 L65.0 65.09 L66.0 65.12 L67.0 65.16 L68.0 65.20 L69.0 65.25 L70.0 65.34 L70.0 66.40 L69.0 66.61 L68.0 66.79 L67.0 66.97 L66.0 67.13 L65.0 67.28 L64.0 67.43 L63.0 67.57 L62.0 67.70 L61.0 67.83 L60.0 67.94 L59.0 67.99 L58.0 67.95 L57.0 67.91 L56.0 67.86 L55.0 67.80 L54.0 67.72 L53.0 67.64 L52.0 67.55 L51.0 67.46 L50.0 67.35 L49.0 67.35 L48.0 67.34 L47.0 67.33 L46.0 67.32 L45.0 67.30 L44.0 67.29 L43.0 67.28 L42.0 67.27 L41.0 67.26 L40.0 67.19 L39.0 67.07 L38.0 66.96 L37.0 66.85 L36.0 66.75 L35.0 66.65 L34.0 66.56 L33.0 66.47 L32.0 66.39 L31.0 66.30 L30.0 66.19Z M29.0 70.55 L30.0 70.41 L31.0 70.29 L32.0 70.19 L33.0 70.10 L34.0 70.03 L35.0 69.96 L36.0 69.91 L37.0 69.94 L38.0 70.04 L39.0 70.14 L40.0 70.25 L41.0 70.37 L42.0 70.49 L43.0 70.61 L44.0 70.73 L45.0 70.84 L46.0 70.96 L47.0 71.08 L48.0 71.19 L49.0 71.31 L50.0 71.43 L51.0 71.37 L52.0 71.31 L53.0 71.25 L54.0 71.19 L55.0 71.12 L56.0 71.04 L57.0 70.96 L58.0 70.87 L59.0 70.77 L60.0 70.67 L61.0 70.56 L62.0 70.45 L63.0 70.34 L64.0 70.29 L65.0 70.32 L66.0 70.34 L67.0 70.37 L68.0 70.41 L69.0 70.46 L70.0 70.52 L71.0 70.61 L71.0 71.86 L70.0 72.03 L69.0 72.19 L68.0 72.34 L67.0 72.50 L66.0 72.65 L65.0 72.81 L64.0 72.96 L63.0 73.04 L62.0 73.05 L61.0 73.06 L60.0 73.06 L59.0 73.06 L58.0 73.04 L57.0 73.02 L56.0 73.00 L55.0 72.96 L54.0 72.91 L53.0 72.84 L52.0 72.77 L51.0 72.68 L50.0 72.57 L49.0 72.62 L48.0 72.65 L47.0 72.67 L46.0 72.68 L45.0 72.68 L44.0 72.68 L43.0 72.67 L42.0 72.66 L41.0 72.65 L40.0 72.64 L39.0 72.64 L38.0 72.63 L37.0 72.63 L36.0 72.57 L35.0 72.45 L34.0 72.34 L33.0 72.22 L32.0 72.12 L31.0 72.01 L30.0 71.91 L29.0 71.80Z M27.0 76.19 L28.0 76.05 L29.0 75.94 L30.0 75.85 L31.0 75.77 L32.0 75.71 L33.0 75.74 L34.0 75.84 L35.0 75.95 L36.0 76.06 L37.0 76.18 L38.0 76.31 L39.0 76.44 L40.0 76.57 L41.0 76.71 L42.0 76.85 L42.0 77.94 L41.0 77.97 L40.0 77.98 L39.0 77.98 L38.0 77.98 L37.0 77.98 L36.0 77.98 L35.0 77.98 L34.0 77.98 L33.0 77.99 L32.0 77.95 L31.0 77.82 L30.0 77.70 L29.0 77.58 L28.0 77.45 L27.0 77.32Z M58.0 76.84 L59.0 76.68 L60.0 76.55 L61.0 76.41 L62.0 76.29 L63.0 76.16 L64.0 76.04 L65.0 75.93 L66.0 75.83 L67.0 75.73 L68.0 75.70 L69.0 75.76 L70.0 75.84 L71.0 75.93 L72.0 76.05 L73.0 76.19 L73.0 77.32 L72.0 77.45 L71.0 77.57 L70.0 77.69 L69.0 77.81 L68.0 77.93 L67.0 77.98 L66.0 77.97 L65.0 77.96 L64.0 77.96 L63.0 77.96 L62.0 77.96 L61.0 77.96 L60.0 77.96 L59.0 77.95 L58.0 77.92Z M26.0 81.71 L27.0 81.61 L28.0 81.53 L29.0 81.57 L30.0 81.67 L31.0 81.79 L32.0 81.91 L33.0 82.05 L33.0 83.26 L32.0 83.28 L31.0 83.30 L30.0 83.31 L29.0 83.33 L28.0 83.30 L27.0 83.16 L26.0 83.02Z M67.0 81.75 L68.0 81.67 L69.0 81.60 L70.0 81.54 L71.0 81.50 L72.0 81.53 L73.0 81.67 L74.0 81.84 L74.0 83.15 L73.0 83.22 L72.0 83.30 L71.0 83.26 L70.0 83.18 L69.0 83.11 L68.0 83.03 L67.0 82.96Z M24.0 87.40 L25.0 87.45 L25.0 88.61 L24.0 88.60Z M75.0 87.78 L76.0 87.82 L76.0 89.02 L75.0 88.93Z" fill="currentColor" clip-path="url(#hs)"/><path d="M50.0 7.0 L61.2 37.6 L93.7 38.8 L68.1 58.9 L77.0 90.2 L50.0 72.0 L23.0 90.2 L31.9 58.9 L6.3 38.8 L38.8 37.6Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></a><span>a small wall of things</span></header>
+
+<main>
+<section id="home" class="pad">
+  <div class="hud" aria-hidden="true">
+    <div class="brk" style="left:14px;top:14px;border-left-width:5px;border-top-width:5px"></div>
+    <div class="brk" style="right:14px;top:14px;border-right-width:1.5px;border-top-width:1.5px"></div>
+    <div class="brk" style="left:14px;bottom:14px;border-left-width:1.5px;border-bottom-width:1.5px"></div>
+    <div class="brk" style="right:14px;bottom:14px;border-right-width:5px;border-bottom-width:5px"></div>
+    <svg class="wide" style="left:62px;top:22px" width="150" height="22" viewBox="0 0 150 22" fill="none" stroke="currentColor" stroke-width="1.2">
+      <rect x="1" y="1" width="20" height="20"/><path d="M1 1h4v4H1zM17 1h4v4h-4zM1 17h4v4H1zM17 17h4v4h-4z" fill="currentColor"/>
+      <circle cx="40" cy="11" r="7"/><path d="M40 1v20M30 11h20"/>
+      <rect x="59" y="1" width="20" height="20"/><path d="M59 1l20 20M79 1L59 21"/>
+      <path d="M90 3h56M90 8h56M90 13h56M90 18h56"/>
+    </svg>
+    <div class="t wide" style="left:62px;top:54px"><b>Vol. I — Selected works</b></div>
+    <svg class="wide" style="right:62px;top:24px" width="22" height="22" viewBox="0 0 22 22" fill="currentColor"><path d="M8 0h6v6H8zM0 8h6v6H0zM16 8h6v6h-6zM8 16h6v6H8z"/></svg>
+    <div class="t wide" style="right:58px;top:54px;text-align:right"><b>Seven pieces</b></div>
+    <svg class="wide" style="left:26px;top:58%" width="14" height="66" viewBox="0 0 14 66" stroke="currentColor" stroke-width="2.4"><path d="M1 1l12 12M13 1L1 13M1 27l12 12M13 27L1 39M1 53l12 12M13 53L1 65"/></svg>
+    <svg class="wide" style="right:30px;top:46%" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M20 0v40M0 20h40"/><circle cx="20" cy="20" r="9"/></svg>
+    <svg class="wide" style="right:24px;top:31%" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M6 0h4v4H6zM0 6h4v4H0zM12 6h4v4h-4zM6 12h4v4H6z"/></svg>
+    <div class="t wide" style="left:58px;bottom:18px"><b>Est. 2026</b></div>
+    <div class="t wide" style="right:58px;bottom:18px;text-align:right"><b>Contact ↓</b></div>
+  </div>
+  <div class="wall" id="wall">
+    <div class="plaque"><h1><span class="hi">Hi, I'm</span> <span class="name">Ashley</span></h1><p>CS + Math @ Stanford. Interested in AI robotics, markets, and building things. Click any frame on the wall to see more.</p></div>
+  </div>
+</section>
+<section id="room" hidden></section>
+</main>
+
+<footer class="pad">
+  <div class="say"><span class="mono">Say hello —</span>
+    <ul>
+      <li><a href="https://www.linkedin.com/in/ashleyypang/" target="_blank" rel="noopener">LinkedIn<i aria-hidden="true">↗</i></a></li>
+      <li><a href="https://github.com/ashleyyp1" target="_blank" rel="noopener">GitHub<i aria-hidden="true">↗</i></a></li>
+    </ul>
+  </div>
+  <small class="mono">© 2026 Ashley</small>
+</footer>
+
+<script>
+{
+const P=[
+ {id:'about',img:'img/eye.webp',lbl:'about',t:'About me',sub:'CS + Math at Stanford',x:24,y:15.8,w:12.9,s:60,bw:340,
+  body:`<p>I'm a computer science and math student at Stanford, currently working on robotics research at the Stanford AI Lab. I like problems where the math meets the real world: robots that learn, markets that move, and things I can build with my hands. When I'm not doing that, I'm usually tinkering on something, taking it apart, and building it again.</p>`},
+ {id:'favorites',img:'img/letter.webp',lbl:'favorites',t:'Favorites',sub:'what I’m watching and shooting lately',x:46.2,y:9.8,w:8.4,s:18,bw:260,
+  body:`<div class="hob"><span class="kick">Watching</span><ul class="hl"><li><i>The Glory</i>, an all-time favorite</li><li><i>Tantara</i>, currently watching</li></ul><span class="kick">Film &amp; cameras</span><ul class="hl"><li>I’ve been getting into film and photography</li><li>Shooting on a Nikon Coolpix right now</li><li>Want to try a 35mm point-and-shoot next</li><li>Thrifting and collecting vintage cameras</li></ul></div>`},
+ {id:'projects',img:'img/house.webp',lbl:'projects',t:'Projects',sub:'research, hardware and things I have built',x:40.9,y:28.3,w:18.2,s:44,bw:420,
+  body:`<div class="hob"><p>Things I've built, from research benchmarks to hardware you can hold. Most of them sit where software meets the physical world.</p><ul class="pj"><li><b>DÉJÀ-VU</b><i>Long-horizon multimodal memory benchmark</i>The first benchmark for how embodied AI forgets what it saw, felt and heard over long interactions. A Stanford CS231N project testing memory across vision, touch and sound. <a href="https://github.com/ashleyyp1/deja-vu-benchmark/blob/main/CS231N_report.pdf" target="_blank" rel="noopener">Paper ↗</a><span class="tg">PyTorch · ManiSkill3 · CLIP · CLAP · Gemini</span></li><li><b>Portable ABR</b><i>Low-cost hearing screening device</i>A small, portable hearing test. It plays quick clicks into the ear and picks up the brain’s tiny electrical response to them (the auditory brainstem response, or ABR), so hearing can be checked outside a clinic. It runs on a Teensy microcontroller with off-the-shelf EEG and audio boards, and MATLAB cleans up the signal.<span class="tg">C++ · Arduino · Teensy · MATLAB · DSP</span></li><li><b>Film sim</b><i>Film stock simulator for photos and video</i>Turns your photos and video clips into classic film stocks like Portra, Velvia and Cinestill. Instead of a filter or preset, it models how real film reacts to light, including its grain and the red glow around bright lights. <a href="https://github.com/ashleyyp1/filmsim" target="_blank" rel="noopener">GitHub ↗</a><span class="tg">Python · Flask · NumPy · SciPy · OpenCV</span></li><li><b>OrganTrail</b><i>Smart organ transport monitoring, TreeHacks 2026</i>IoT sensors track temperature, humidity and shock in transit. A live dashboard and an AI agent suggest the best hospitals to reroute to when conditions turn unsafe. <a href="https://organtrail.vercel.app/" target="_blank" rel="noopener">Site ↗</a> · <a href="https://devpost.com/software/organ-trail-5qwz7n" target="_blank" rel="noopener">Devpost ↗</a><span class="tg">React · Node.js · Arduino · WebSockets · Maps</span></li><li><b>Findora</b><i>Gamified geocaching platform</i>A geocaching app that turns treasure hunting into a game: players track down hidden, 3D-printed caches out in the real world. A capstone for Penn’s Management &amp; Technology Summer Institute. <a href="https://devpost.com/software/findora-fszwdh" target="_blank" rel="noopener">Devpost ↗</a><span class="tg">Product design · 3D printing · Firebase</span></li><li><b>Medical device CAD</b><i>Research tools in Fusion 360</i>Custom lab tools: a caliper hanger, a temporal bone clamp, a collimated laser Petri dish lid, an isoflurane chamber divider, and an oscillating bone saw with a redesigned sawtooth geometry.<span class="tg">Fusion 360 · Rapid prototyping</span></li></ul></div>`},
+ {id:'gallery',img:'img/field.webp',lbl:'art',t:'Art',sub:'medical illustration and drawings',x:63.3,y:19.2,w:16.7,s:52,bw:420,
+  body:`<p>I love working in both traditional and digital mediums. Medical illustration is a big favorite, and I also draw characters from shows I love and more realistic studies in colored pencil.</p><div class="art"><figure class="wide"><img src="img/art/hip_t.jpg" data-full="img/art/hip.jpg" alt="Periacetabular osteotomy, digital" loading="lazy"><figcaption>Periacetabular osteotomy, digital</figcaption></figure><div class="cols"><figure><img src="img/art/ear_t.jpg" data-full="img/art/ear.jpg" alt="Cochlear implant, digital" loading="lazy"><figcaption>Cochlear implant, digital</figcaption></figure><figure><img src="img/art/max_t.jpg" data-full="img/art/max.jpg" alt="Max, colored pencil" loading="lazy"><figcaption>Max, colored pencil</figcaption></figure><figure><img src="img/art/clementines_t.jpg" data-full="img/art/clementines.jpg" alt="Clementines, colored pencil" loading="lazy"><figcaption>Clementines, colored pencil</figcaption></figure><figure><img src="img/art/stickers_t.jpg" data-full="img/art/stickers.jpg" alt="Stickers, colored pencil" loading="lazy"><figcaption>Stickers, colored pencil</figcaption></figure><figure><img src="img/art/bettas_t.jpg" data-full="img/art/bettas.jpg" alt="Bettas, colored pencil" loading="lazy"><figcaption>Bettas, colored pencil</figcaption></figure><figure><img src="img/art/bust_t.jpg" data-full="img/art/bust.jpg" alt="Bust study" loading="lazy"><figcaption>Bust study</figcaption></figure></div></div>`},
+ {id:'chess',img:'img/candle.webp',lbl:'chess',t:'Chess',sub:'competition, coaching and education',x:23,y:41.8,w:8.4,s:40,bw:260,
+  body:`<div class="hob"><p>I've been playing chess since I was six. I still love the game itself, and these days I spend just as much time coaching and promoting chess education.</p><span class="kick">Highlights</span><ul class="hl"><li>Woman Candidate Master, FIDE</li><li>#12 in the world for my age group</li><li>5× Team USA at the World Cadet &amp; Youth Championships</li><li>California Women's State Champion</li><li>North American Champion, World School Chess Tournament</li><li>Bronze, Queens' International Chess Festival</li></ul></div>`},
+ {id:'experience',img:'img/bee.webp',lbl:'experience',t:'Experience',sub:'labs and teams I have worked with',x:65.5,y:53.4,w:12.2,s:40,bw:320,
+  body:`<p>I'm currently at the Stanford Vision and Learning Lab, working on generative drift for robot policies. Before that, I was an AI/ML intern at Decla and a member of technical staff at Naïve, building agents to automate companies. Across research and industry, I like turning new ideas into systems that work in the real world.</p>`},
+ {id:'contact',img:'img/contact.webp',lbl:'say hello',t:'Say hello',sub:'drop a note in the tank',x:42.4,y:64.2,w:15.2,s:30,bw:400,
+  body:`<p>Always happy to talk about robotics, research, tech, or something you're building. The best way to reach me is email at <span style="white-space:nowrap;font-weight:500">ashleyyp [at] stanford [dot] edu</span>. You can also find my code on <a href="https://github.com/ashleyyp1" target="_blank" rel="noopener">GitHub</a> and say hi on <a href="https://www.linkedin.com/in/ashleyypang/" target="_blank" rel="noopener">LinkedIn</a>.</p>`},
+];
+const $=id=>document.getElementById(id);
+const piece=(p,i,inRoom)=>`<a class="piece" href="#${p.id}" data-id="${p.id}" aria-label="Open ${p.t}" style="--x:${p.x}%;--y:${p.y}%;--w:${p.w}%;--s:${p.s}px;--bw:${p.bw}px;--t:${(5+(i%4)*.9).toFixed(1)}s;--dl:-${(i*1.3).toFixed(1)}s"><img src="${p.img}" alt=""><span class="lbl">${inRoom?'':p.lbl}</span></a>`;
+$('wall').insertAdjacentHTML('beforeend',P.map((p,i)=>piece(p,i)).join(''));
+
+
+function render(){
+ const h=location.hash.slice(1),i=P.findIndex(p=>p.id===h),p=P[i];
+ $('home').hidden=!!p;$('room').hidden=!p;
+ const sk=$('sky');if(sk){sk.style.display=p?'none':'';if(!p&&render.done)requestAnimationFrame(sky)}render.done=1;
+ if(p){
+  const nx=P[(i+1)%P.length],pv=P[(i+P.length-1)%P.length];
+  $('room').innerHTML=`<div class="room pad">${p.bg?`<img class="room-bg" src="${p.bg}" alt="">`:''}<div class="hang">${piece(p,i,1).replace('class="piece"','class="piece" id="big"')}</div><div><a class="back" href="#">← back to the wall</a><h2>${p.t}</h2><p class="sub">${p.sub}</p>${p.body}<div class="next"><a class="back" href="#${pv.id}">← ${pv.t}</a><a class="back" href="#${nx.id}">${nx.t} →</a></div></div></div>`;
+  document.title=p.t+' · Wind chime home';
+ }else document.title='Wind chime home';
+}
+
+
+const lb=document.createElement('div');lb.id='lb';lb.hidden=true;lb.innerHTML='<img alt=""><p></p>';document.body.appendChild(lb);
+document.addEventListener('click',e=>{const im=e.target.closest('.art img');if(im){lb.querySelector('img').src=im.dataset.full;lb.querySelector('img').alt=im.alt;lb.querySelector('p').textContent=im.alt;lb.hidden=false;return}
+ if(e.target.closest('#lb'))lb.hidden=true});
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.hidden=true});
+addEventListener('hashchange',()=>lb.hidden=true);addEventListener('popstate',()=>lb.hidden=true);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function go(hash,from){
+ const swap=()=>{history.pushState(null,'',hash||location.pathname+location.search);render();scrollTo(0,0)};
+ if(!document.startViewTransition||reduce){swap();return}
+ const fromId=from?.dataset.id;
+ if(from)from.querySelector('img').style.viewTransitionName='piece';
+ const vt=document.startViewTransition(()=>{if(from)from.querySelector('img').style.viewTransitionName='';swap();
+  const big=$('big');if(big)big.querySelector('img').style.viewTransitionName='piece';
+  else if(fromId){const t=document.querySelector(`#wall .piece[data-id="${fromId}"] img`);if(t)t.style.viewTransitionName='piece'}});
+ vt.finished.finally(()=>document.querySelectorAll('.piece img').forEach(m=>m.style.viewTransitionName=''));
+}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]');if(!a||e.metaKey||e.ctrlKey)return;
+ const h=a.getAttribute('href');
+ if(h==='#'&&!location.hash){e.preventDefault();scrollTo(0,0);return}
+ if(h===location.hash)return;
+ e.preventDefault();
+ const fromBig=!a.classList.contains('piece')&&h==='#'?$('big'):null;
+ go(h==='#'?'':h,a.classList.contains('piece')?a:fromBig);
+});
+addEventListener('popstate',()=>{render();sky()});addEventListener('hashchange',()=>{render();sky()});render();
+/* background: faint engraved-line star */
+function sky(){
+ const cv=$('sky');if(!cv)return;
+ if($('home').hidden){cv.style.display='none';return}
+ cv.style.display='';cv.style.height='0px';cv.style.height=document.documentElement.scrollHeight+'px';
+ const W=cv.clientWidth,H=cv.clientHeight,d=Math.min(2,devicePixelRatio||1);
+ cv.width=W*d;cv.height=H*d;const c=cv.getContext('2d');c.scale(d,d);c.clearRect(0,0,W,H);
+ c.fillStyle=getComputedStyle(document.body).color;
+ let seed=41;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ const P=new Float32Array(512).map(R);
+ const h=(i,j)=>P[(i*73+j*151+(i^j)*7)&511];
+ const sm=t=>t*t*(3-2*t),cl=t=>t<0?0:t>1?1:t;
+ const n=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),fx=sm(x-i),fy=sm(y-j);
+  return (h(i,j)*(1-fx)+h(i+1,j)*fx)*(1-fy)+(h(i,j+1)*(1-fx)+h(i+1,j+1)*fx)*fy};
+ const o=cv.getBoundingClientRect(),pad=4;
+ const holes=[...document.querySelectorAll('#wall .piece .lbl,#wall .plaque,.hud .t,.hud svg,.hud .brk')].map(e=>{const r=e.getBoundingClientRect();return[r.left-o.left-pad,r.top-o.top-pad,r.right-o.left+pad,r.bottom-o.top+pad]});
+ const wr=$('wall').getBoundingClientRect(),CX=wr.left-o.left+wr.width/2,CY=wr.top-o.top+wr.height/2;
+ const dens=(x,y)=>{const r=Math.hypot((x-CX)/(W*.5),(y-CY)/(H*.5));return .12+.88*(1-sm(cl((r-.35)/.75)))};
+ /* a large, faint star drawn in engraved horizontal lines, like the framed prints:
+    line thickness carries the tone (thick and darker in the middle, hairlines at the tips) */
+ const U=Math.max(W,H)/1400;
+ const Ro=Math.min(W*.46,wr.height*.72),Ri=Ro*.48,th0=-Math.PI/2+.07;
+ const tipVar=[1,.93,1.05,.96,1.02].map(v=>v*(.97+R()*.06));
+ const edge=th=>{let a=((th-th0)%(Math.PI*2)+Math.PI*2)%(Math.PI*2);const seg=Math.PI*2/5,k=Math.floor(a/seg),u=(a-k*seg)/seg;
+  const tip=u<.5?tipVar[k]:tipVar[(k+1)%5],w=Math.abs(u-.5)*2;// 0 at the notch, 1 at a tip
+  const s=Ri+(Ro*tip-Ri)*Math.pow(w,1.45);
+  return s*(1+.045*(n(a*2.2,3.3)-.5)+.02*(n(a*7,9.1)-.5))};
+ const starT=(x,y)=>{const dx=x-CX,dy=y-CY,r=Math.hypot(dx,dy),S=edge(Math.atan2(dy,dx)-.17*r/Ro);if(r>=S)return 0;
+  return Math.pow(1-r/S,.7)*(.88+.24*n(x/(70*U),y/(70*U)+6))};
+ // engraving wobble + a slow whimsical ripple
+ const wob=(x,y)=>.9*Math.sin(x/41)+.5*Math.sin(x/13)+9*U*(n(x/(240*U),y/(240*U)+2.3)-.5);
+ const p=W<700?3.6:4.2,x0=Math.max(0,CX-Ro*1.15),x1=Math.min(W,CX+Ro*1.15),y0=Math.max(0,CY-Ro*1.15),y1=Math.min(H,CY+Ro*1.15);
+ const gs=3,gw=Math.ceil((x1-x0)/gs)+2,gh=Math.ceil((y1-y0)/gs)+2,GT=new Float32Array(gw*gh),GW=new Float32Array(gw*gh);
+ for(let j=0;j<gh;j++)for(let i=0;i<gw;i++){const x=x0+i*gs,y=y0+j*gs;GT[j*gw+i]=starT(x,y);GW[j*gw+i]=wob(x,y)}
+ const DX0=Math.floor(x0*d),DX1=Math.ceil(x1*d),DY0=Math.floor(y0*d),DY1=Math.ceil(y1*d),IW=DX1-DX0,IH=DY1-DY0;
+ const img=c.createImageData(IW,IH),px=img.data,ink=(getComputedStyle(document.body).color.match(/\d+/g)||[36,67,168]).map(Number);
+ for(let yy=0;yy<IH;yy++){const y=(yy+DY0)/d,gy=(y-y0)/gs,j0=Math.floor(gy),fy=gy-j0;
+  for(let xx=0;xx<IW;xx++){const x=(xx+DX0)/d,gx=(x-x0)/gs,i0=Math.floor(gx),fx=gx-i0,k=j0*gw+i0;
+   const L=A=>(A[k]*(1-fx)+A[k+1]*fx)*(1-fy)+(A[k+gw]*(1-fx)+A[k+gw+1]*fx)*fy;
+   const t=L(GT);if(t<.02)continue;
+   const ph=(y+L(GW))/p,f=ph-Math.floor(ph),dist=Math.abs(f-.5)*p,half=t*p*.46;
+   const cov=(half-dist)*d+.5;if(cov<=0)continue;
+   const o4=(yy*IW+xx)*4;px[o4]=ink[0];px[o4+1]=ink[1];px[o4+2]=ink[2];px[o4+3]=Math.min(1,cov)*255*(.2+.36*t)}}
+ c.putImageData(img,DX0,DY0);
+ // a few short engraved dashes drifting off the tips, like sparkle
+ c.strokeStyle=c.fillStyle;c.lineCap='round';c.globalAlpha=.3;c.beginPath();
+ for(let k=0;k<5;k++)for(let m=0;m<8;m++){const rr=Ro*tipVar[k]*(1+R()*.14),a=th0+k*Math.PI*2/5+.17*rr/Ro+(R()-.5)*.12,x=CX+Math.cos(a)*rr,y=CY+Math.sin(a)*rr,l=2+R()*6;c.moveTo(x-l/2,y);c.lineTo(x+l/2,y)}
+ c.lineWidth=1;c.stroke();c.globalAlpha=1;
+ // light halo shaped like each cut-out frame
+ c.save();c.globalCompositeOperation='destination-out';
+ for(const im of document.querySelectorAll('#wall .piece img')){if(!im.complete||!im.naturalWidth)continue;const r=im.getBoundingClientRect(),x=r.left-o.left,y=r.top-o.top;
+  for(const[m,b,a]of[[11,'blur(6px)',.8],[3,'none',1]]){try{c.filter=b}catch(e){}c.globalAlpha=a;c.drawImage(im,x-m,y-m,r.width+2*m,r.height+2*m)}}
+ // one soft halo hugging the intro text, line by line
+ {const pl=document.querySelector('#home .plaque');if(pl&&pl.offsetParent){const rs=[],tw=document.createTreeWalker(pl,NodeFilter.SHOW_TEXT);let tn;
+  while(tn=tw.nextNode()){if(!tn.data.trim())continue;const rg=document.createRange();rg.selectNodeContents(tn);for(const r of rg.getClientRects())if(r.width>2)rs.push(r)}
+  for(const[bl,a,pd]of[['blur(9px)',.8,8],['blur(4px)',.9,3]]){try{c.filter=bl}catch(err){}c.globalAlpha=a;c.beginPath();
+   for(const r of rs){const x=r.left-o.left-pd,y=r.top-o.top-pd/2,w=r.width+2*pd,h=r.height+pd;if(c.roundRect)c.roundRect(x,y,w,h,10);else c.rect(x,y,w,h)}c.fill()}
+  try{c.filter='none'}catch(err){}c.globalAlpha=1}}
+ // glyph-shaped halos: erase the stipple around each word, in the word's own font
+ for(const el of document.querySelectorAll('#home .plaque h1,#wall .piece .lbl,.hud .t,header span,footer a,footer .mono')){
+  const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let nd;
+  while(nd=w.nextNode()){const cs=getComputedStyle(nd.parentElement),fs=parseFloat(cs.fontSize);
+   c.font=`${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;c.textBaseline='alphabetic';c.lineJoin='round';
+   try{c.letterSpacing=cs.letterSpacing==='normal'?'0px':cs.letterSpacing}catch(e){}
+   for(const m of nd.data.matchAll(/\S+/g)){const rg=document.createRange();rg.setStart(nd,m.index);rg.setEnd(nd,m.index+m[0].length);
+    const r=rg.getBoundingClientRect();if(!r.width)continue;const tm=c.measureText(m[0]);
+    const x=r.left-o.left,y=r.top-o.top+(r.height+tm.actualBoundingBoxAscent-tm.actualBoundingBoxDescent)/2;
+    for(const[lw,b]of[[Math.min(fs*.9,14),'blur(4px)'],[Math.min(fs*.4,6),'none']]){try{c.filter=b}catch(e){}c.lineWidth=lw;c.strokeText(m[0],x,y);c.fillText(m[0],x,y)}}}}
+ c.restore();
+}
+let rzs;addEventListener('resize',()=>{clearTimeout(rzs);rzs=setTimeout(sky,200)});
+document.fonts?.ready.then(sky);addEventListener('load',sky);
+sky();
+}
+</script>
+</body>
+</html>
